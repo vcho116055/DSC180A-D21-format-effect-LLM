@@ -13,7 +13,7 @@ The experiment scripts in `../experiments/` report descriptive block-bootstrap c
 - **Outputs:** write only inside the analysis subfolder (`analysis/<subfolder>/results/`). Nothing outside `analysis/` is modified.
 - **Local-only data:** if a script reads git-ignored raw files (for example `results/round2_newdata/scored_cells.csv` or `trials.jsonl`), commit only aggregate numbers. Never commit table values, prompts, or model outputs; they embed source dataset rows. Keep row-level intermediates out of git.
 - **Do not edit `../experiments/`.** Those scripts' hashes are recorded in the run manifests and `provenance.json`. Import helpers from them instead (e.g. `from experiments import week4_study`).
-- **Dependencies:** the locked environment has numpy, pandas, and matplotlib, but not scipy or statsmodels. Either implement tests with numpy or add a package with `uv add <package>` and commit the updated `pyproject.toml` and `uv.lock`.
+- **Dependencies:** the locked environment has numpy, pandas, matplotlib, and (since `regression_models/`) statsmodels with scipy. Earlier analyses use numpy only. Either implement tests with numpy or add a package with `uv add <package>` and commit the updated `pyproject.toml` and `uv.lock`.
 - **Tests:** put unit tests next to the script as `test_<script_name>.py` (unittest), run with `uv run --locked python -m unittest analysis.<subfolder>.test_<script_name> -v`.
 
 ## Analyses
@@ -26,6 +26,7 @@ The experiment scripts in `../experiments/` report descriptive block-bootstrap c
 | `direct_lookup_tests/` | Does input format affect accuracy on direct lookup (November study, 36 tables)? Adds error-rate bounds. Shares the attribute-selection code. | [SUMMARY.md](direct_lookup_tests/SUMMARY.md) |
 | `file_vs_inline_tests/` | Does uploading the table as a file change accuracy compared with pasting it inline (November file stage, 12 tables)? Test 1 (pooled) and test 2 (each format separately). | [SUMMARY.md](file_vs_inline_tests/SUMMARY.md) |
 | `november_token_tests/` | Does input format affect output tokens in the November study (36 tables, three tasks)? Out-of-sample check of the Round 2 token result. | [SUMMARY.md](november_token_tests/SUMMARY.md) |
+| `regression_models/` | Regressions extending the tests above: effect sizes and moderators of the output-token gap (November, Round 2 calls), adjustment for input length, and the file-upload x format interaction. Four models, one results README each. | [README.md](regression_models/README.md) |
 | `november_exports/` | Not an analysis: per-table aggregates exported from the local raw November run, used by the two analyses above. | [README.md](november_exports/README.md) |
 
 ## Data available for testing
